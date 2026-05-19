@@ -1,0 +1,30 @@
+## Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+
+## Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+## macOS
+.DS_Store
+
+## Editor / tooling caches
+.claude/
+.xcodebuildmcp/
+CLAUDE.md
+*.swp
+*.swo
+
+## CI / coverage
+*.profraw
+coverage/
