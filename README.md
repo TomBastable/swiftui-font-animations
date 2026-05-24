@@ -75,6 +75,33 @@ Every factory accepts a `duration` and `stagger`; some take additional
 parameters such as `penWidth` (`.draw`) or `scatter` (`.dissolve`). See the
 DocC comments on `FontPathAnimationStyle` for the full set.
 
+### Defaults
+
+All factories are zero-argument callable — the values below are what you get
+when you write `.draw()`, `.dissolve()`, etc.
+
+| Factory           | `duration` | `stagger` | Extra                |
+| ----------------- | ---------- | --------- | -------------------- |
+| `.draw()`         | `1.1`      | `0.08`    | `penWidth: nil`¹     |
+| `.dissolve()`     | `0.9`      | `0.03`    | `scatter: 24` pt     |
+| `.unfurl()`       | `1.0`      | `0.05`    | —                    |
+| `.strokeToFill()` | `1.3`      | `0.05`    | —                    |
+| `.spring()`       | `0.9`      | `0.04`    | —                    |
+| `.rotateY()`      | `0.8`      | `0.08`    | —                    |
+| `.foldIn()`       | `0.5`      | `0.06`    | —                    |
+| `.pondRipple()`   | `1.4`      | `0.0`²    | —                    |
+
+¹ When `penWidth` is `nil`, the pen tip is derived from the rendered font's
+ascent so the reveal reads the same at any point size.
+² `pondRipple` uses zero stagger by default so every glyph fades in lock-step
+and the ripple reads as one event.
+
+`duration` is the per-glyph window in seconds; `stagger` is the offset between
+consecutive glyphs. The total span for a string of `n` glyphs is
+`duration + stagger * (n - 1)` — exposed as
+`style.totalDuration(glyphCount:)` if you need to drive a follow-up animation
+off it.
+
 ## Configuring font and colour
 
 Font and colour are both optional at the call site. Resolution order:
